@@ -84,36 +84,6 @@ node server.mjs
 node verify.mjs
 ```
 
-搜索浏览器时会优先读取环境变量 `CHROME_PATH`，随后尝试常见 Chrome 与 Edge 安装位置。脚本会同时刷新 `screenshots/` 中的四张验证截图。
-
-## Showreel 录制
-
-正式成片位于 `recordings/echo-in-motion-showreel.mp4`，当前交付规格：
-
-- 时长：`44.97 秒`
-- 画面：`1920 × 1080`，H.264 `avc3`，实际平均约 `28.8 fps`
-- 声音：AAC、48 kHz、双声道，成片重新解码后峰值约 `0.273`、RMS 约 `0.051`
-- 文件大小：约 `38 MB`
-- 内容顺序：轨道副歌 → 潮汐 → 切片 → 轨道终章 → 作品结束卡
-
-重新录制：
-
-```powershell
-node record_showreel.mjs
-```
-
-辅助参数：
-
-```powershell
-node record_showreel.mjs --probe
-node record_showreel.mjs --test
-```
-
-录制脚本通过 `getDisplayMedia()` 同时捕获当前标签页视频和 `Tab audio`，以 1920×1080、30fps 为目标写入 H.264/AAC MP4。页面内的时间轴导演会在歌曲第 35、45、55 秒切换模式，在第 65.05 秒显示结束卡，并注入鼠标视角移动与点击脉冲。录制结束后，脚本会根据 MP4 分片的 `tfhd/tfdt/trun`、`hdlr` 轨道类型和真实音频时长修正 Chrome MediaRecorder 写错的 `moov/mvhd/tkhd/mdhd` 时长字段，再重新加载成片，验证分辨率、时长、帧数和音频 RMS。
-
-## 作品集说明草稿
-
-提交前请根据你的真实分工调整以下文字，不要虚构上线数据或职责。
 
 ### 1. 想表达什么 / 解决什么问题
 
@@ -136,9 +106,3 @@ node record_showreel.mjs --test
 - 控制 DPR、粒子数量与渲染复杂度，并提供减少动态效果模式，避免视觉表现压过性能。
 - 暂停和跳转时必须重新建立音频事件与画面时钟的映射，不能用“视觉近似同步”掩盖音画漂移。
 
-## 下一步完善
-
-- 录一支 30 秒竖屏与 30 秒横屏作品片段，优先选取 25 秒副歌进入段。
-- 部署到 GitHub Pages、Cloudflare Pages 或 Vercel，并补充二维码与线上链接。
-- 如果已有原创或已授权歌曲，可把 `EchoAudio` 替换为 `AudioBufferSourceNode` 或 `<audio>` + `MediaElementAudioSourceNode`，保留 `EchoVisual` 和歌词时间轴。
-- 增加一个 10 秒加载预告片与 3 张关键帧，作为作品集封面和社交分享素材。
